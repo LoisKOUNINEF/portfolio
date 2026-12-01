@@ -5,7 +5,11 @@ import { pathToFileURL } from 'url';
 // nutin.config.js keys only the tooling reads — never worth shipping to the browser.
 // markdownSources reaches the markdown feature's runtime through a define instead (see
 // sharedDefine), so it's only bundled where that code is.
-const TOOLING_ONLY_KEYS = ['builder', 'testinNutin', 'dockerPorts', 'markdownSources', 'extension'];
+const TOOLING_ONLY_KEYS = ['builder', 'testinNutin', 'dockerPorts', 'markdownSources', 'extension', 'trustedTypes'];
+
+// The Trusted Types policy core parses HTML through, with nutin.config.js "trustedTypes".
+// A host page's (or nginx's) CSP lists it: `trusted-types nutin`.
+export const TRUSTED_TYPES_POLICY = 'nutin';
 
 const NUTIN_CONFIG_FILTER = /[\\/]nutin\.config\.js$/;
 const SEO_JSON_FILTER = /[\\/]seo\.json$/;
@@ -20,10 +24,9 @@ export const DEV_OVERRIDES = {
 };
 
 // Class fields and #private members ship as written, whatever `builder.esbuild.target` says:
-// core is written with them (#private names minify, TypeScript `private` ones can't), and lowered
-// for es2020 every field becomes a helper call and every #member a WeakMap lookup.
-// Needs Safari 15, Chrome 84, Firefox 90 or later. To support older browsers, list the features to
-// lower for the target in `builder.esbuild.lowerClassFeatures` (validated in builder.config.js).
+// core is written with them (#private names minify, TypeScript `private` ones can't).
+// Needs Safari 15, Chrome 84, Firefox 90 or later.
+// To support older browsers, list the features to lower for the target in `builder.esbuild.lowerClassFeatures`.
 export const NATIVE_CLASS_FEATURES = Object.freeze([
   'class-field',
   'class-static-field',
@@ -67,19 +70,21 @@ export function sharedDefine({ isProd, i18n, generateSEO, markdownSources, dataF
 
 /**
  * The browser bundle's `define`s: sharedDefine()'s, plus `globalThis.__NUTIN_PROD__`, which lets
- * esbuild drop core's dev-only diagnostics from prod bundles. Not shared with the SSR bundle:
- * prerendering keeps them (it keeps its console calls too).
+ * esbuild drop core's dev-only diagnostics from prod bundles, and `globalThis.__NUTIN_TRUSTED_TYPES__`
+ * (the policy's name with `trustedTypes`, else false: the policy code is then left out).
+ * Not shared with the SSR bundle: prerendering keeps the diagnostics, and its DOM has no Trusted Types.
  */
 export function clientDefine(config) {
   return {
     ...sharedDefine(config),
     'globalThis.__NUTIN_PROD__': JSON.stringify(Boolean(config.isProd)),
+    'globalThis.__NUTIN_TRUSTED_TYPES__': config.trustedTypes ? JSON.stringify(TRUSTED_TYPES_POLICY) : 'false',
   };
 }
 
 /**
  * Keeps tooling-only config out of the client bundle:
- * - nutin.config.js loses its TOOLING_ONLY_KEYS (app code may read any other key);
+ * - nutin.config.js loses its TOOLING_ONLY_KEYS;
  * - config/seo.json, as imported by core/config.ts, keeps only each route's path and title.
  */
 export function slimConfigPlugin({ generateSEO }) {

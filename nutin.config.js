@@ -1,8 +1,9 @@
 export default {
   // Nutin options
-  tailwind: true,         // Enable Tailwind CSS v4
+  tailwind: true,          // Enable Tailwind CSS v4
   i18n: ['en', 'fr'],      // Supported languages, default first (`['en', 'fr']`). `[]` means disabled.
   generateSEOFiles: true,  // Generate per-route HTML, robots.txt and sitemap.xml; configure SEO data in config/seo.json
+  trustedTypes: false,     // Parse HTML through a Trusted Types policy named "nutin", for a CSP with `require-trusted-types-for 'script'`
 
   // Nutin features
   dockerPorts: [9069],     // Ports the Docker container exposes/listens on — edit as needed
@@ -29,8 +30,11 @@ export default {
   testinNutin: {
     includeFramework: true,  // Test Nutin source - src/core
     includeTools: false,     // Test tools/ (builder, testin-nutin, etc.)
-    includeApp: false,       // Include application tests
-    isolate: [],             // Test files (path substrings) that each run in their own worker and jsdom window, e.g. for custom elements
+    includeApp: false,       // Include application tests: src/app
+    isolate: {
+      loadTimeout: 30,       // Seconds each isolated file may take to load before it's reported as failed
+      files: [],             // Test files (path substrings) that each run in their own worker and jsdom window
+    },
 
     coverage: {
       enabled: false,        // Include coverage in the normal test command

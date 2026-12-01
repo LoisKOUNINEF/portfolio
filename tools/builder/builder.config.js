@@ -19,6 +19,9 @@ function validateConfig(config) {
     errorExit(new UserError('nutin.config.js is missing the required "builder.esbuild" object.'), 'builder.config');
   }
   validateLowerClassFeatures(config.builder.esbuild.lowerClassFeatures);
+  if (config.trustedTypes !== undefined && typeof config.trustedTypes !== 'boolean') {
+    errorExit(new UserError(`nutin.config.js "trustedTypes" must be true or false (got ${JSON.stringify(config.trustedTypes)}).`), 'builder.config');
+  }
 }
 
 // Optional, not in the generated nutin.config.js: the class features to lower for the target
@@ -71,6 +74,7 @@ export const builderConfig = {
   i18nListsNoLanguage: I18N_LISTS_NO_LANGUAGE,
   markdownSources: nutinConfig.markdownSources,
   tailwind: nutinConfig.tailwind,
+  trustedTypes: nutinConfig.trustedTypes === true,
   generateSEO: nutinConfig.generateSEOFiles,
   WELL_KNOWN_NON_SEO_ROUTES: wellKnownNonSEORoutes,
 };
