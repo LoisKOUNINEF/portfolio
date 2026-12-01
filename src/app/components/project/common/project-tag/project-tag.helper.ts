@@ -1,5 +1,3 @@
-import { Component, html } from '../../../../../core/index.js';
-
 // Full class names, so Tailwind finds them (colors: --color-tag-* in styles/tailwind.css)
 const tagColors: Record<string, string> = {
   green: 'bg-tag-green-bg text-tag-green',
@@ -18,13 +16,4 @@ const tagColors: Record<string, string> = {
 };
 
 // Unknown or missing colors fall back to grey
-const tagColor = (color?: string): string => tagColors[color ?? 'grey'] ?? tagColors.grey!;
-
-const templateFn = (_config: IProjectTag) => html`__TEMPLATE_PLACEHOLDER__`;
-
-
-export class ProjectTagComponent extends Component {
-  constructor(mountTarget: HTMLElement, config: IProjectTag) {
-    super({templateFn, mountTarget, config});
-  }
-}
+export const tagColor = (color?: string): string => tagColors[color ?? 'grey'] ?? tagColors.grey!;

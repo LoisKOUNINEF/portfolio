@@ -1,5 +1,5 @@
 import { ProjectConfigFolder, ProjectConfigObject, ProjectService } from '../../../services/project/project.service.js';
-import { Component, html, raw } from '../../../../core/index.js';
+import { Component, html, nutinIf, raw } from '../../../../core/index.js';
 import { PictureComponent } from '../../common/picture/picture.component.js';
 import { displayProjectModal } from '../project-modal/project-modal.js';
 import { projectIcons } from './project-icons.js';

@@ -1,7 +1,11 @@
 <div class="flex gap-large items-stretch max-w-full leading-6 px-large max-medium:flex-col max-medium:p-0 ${imageModifier(_config)}">
 	<div class="flex flex-col flex-[1_1_0] min-w-0">
 		<h3 class="flex items-center gap-small font-secondary text-[1.05rem] font-bold py-small"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true">${raw(projectSectionIcons[_config.key])}</svg><span data-i18n="project-section.${_config.key}"></span></h3>
-		<div data-optional class="flex flex-col justify-center flex-1 pb-small" data-catalog="project-section-key-points"></div>
+		<div data-optional class="flex flex-col justify-center flex-1 pb-small">
+			${nutinFor(keyPoints(_config), (keyPoint) => html`<p class="py-small">•
+				<strong class="font-bold">${keyPoint.label}</strong>: ${keyPoint.text}
+			</p>`)}
+		</div>
 	</div>
-	${_config.sectionImageSrc ? html`<div class="flex-[0_1_40%] self-start max-medium:w-full rounded-large overflow-hidden [&_img]:block [&_img]:w-full [&_img]:h-auto" data-component="project-section-picture"></div>` : ''}
+	${nutinIf(Boolean(_config.sectionImageSrc), () => html`<div class="flex-[0_1_40%] self-start max-medium:w-full rounded-large overflow-hidden [&_img]:block [&_img]:w-full [&_img]:h-auto" data-component="project-section-picture"></div>`)}
 </div>

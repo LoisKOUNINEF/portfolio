@@ -1,6 +1,6 @@
-import { Component, html } from '../../../../../core/index.js';
+import { Component, html, nutinFor, nutinIf } from '../../../../../core/index.js';
 import { PictureComponent } from '../../../common/picture/picture.component.js';
-import { ProjectTagComponent } from '../project-tag/project-tag.component.js';
+import { tagColor } from '../project-tag/project-tag.helper.js';
 import { TechBadgeComponent } from '../../../common/tech/tech-badge/tech-badge.component.js';
 import { TechStringComponent } from '../../../common/tech/tech-string/tech-string.component.js';
 
@@ -24,13 +24,9 @@ export class ProjectHeaderComponent extends Component {
   }
 
   public override registerChildren(): Nutin.ComponentConfig[] {
-    const configs = this.getTagsConfig();
-    if (!this._headConfig.displayTechIcons) {
-      configs.push(this.getTechStringConfig());
-    } else {
-      configs.push(...this.getTechBadgesConfig());
-      if (this._headConfig.imageSrc) configs.push(this.getPictureConfig());
-    }
+    if (!this._headConfig.displayTechIcons) return [this.getTechStringConfig()];
+    const configs = this.getTechBadgesConfig();
+    if (this._headConfig.imageSrc) configs.push(this.getPictureConfig());
     return configs;
   }
 
@@ -40,15 +36,6 @@ export class ProjectHeaderComponent extends Component {
       items: this._headConfig.technos,
       component: TechBadgeComponent,
       elementName: `project-header-techno`
-    })
-  }
-
-  private getTagsConfig(): Nutin.ComponentConfig[] {
-    return this.createCatalogComponents({
-      selector: `project-header-tags`,
-      items: this._headConfig.tags,
-      component: ProjectTagComponent,
-      elementName: `project-header-tag`
     })
   }
 

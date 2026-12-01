@@ -1,4 +1,4 @@
-import { Component, I18nService, html } from '../../../../core/index.js';
+import { Component, I18nService, html, nutinFor } from '../../../../core/index.js';
 
 export interface ITab {
   name: string;

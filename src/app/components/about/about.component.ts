@@ -1,7 +1,17 @@
-import { Component, html } from '../../../core/index.js';
-import { AboutSectionComponent, IAboutSection } from './about-section/about-section.component.js';
+import { Component, html, nutinFor, raw } from '../../../core/index.js';
 
-const templateFn = () => html`__TEMPLATE_PLACEHOLDER__`;
+interface IAboutSection {
+  titleI18nKey: string;
+  textI18nKey: string;
+  // Inner markup of a 24×24 line icon (constant, from ABOUT_SECTIONS)
+  icon: string;
+}
+
+interface IAboutConfig {
+  sections: IAboutSection[];
+}
+
+const templateFn = (_config: IAboutConfig) => html`__TEMPLATE_PLACEHOLDER__`;
 
 // Each card's title and text keys (about.<title>, about.<text>) and its icon
 // (inner markup of a 24×24 line icon, stroked like the project icons)
@@ -23,22 +33,13 @@ const ABOUT_SECTIONS: { title: string; text: string; icon: string }[] = [
   },
 ];
 
-export class AboutMeComponent extends Component {
+export class AboutMeComponent extends Component<HTMLElement, IAboutConfig> {
   constructor(mountTarget: HTMLElement) {
-    super({templateFn, mountTarget, tagName: 'article'});
+    super({templateFn, mountTarget, tagName: 'article', config: { sections: AboutMeComponent.getSections() }});
     this.listenToRenderEvents(['language-changed']);
   }
 
-  public override registerChildren(): Nutin.ComponentConfig[] {
-    return this.createCatalogComponents({
-      selector: 'about-sections',
-      items: this.getSections(),
-      component: AboutSectionComponent,
-      elementName: 'about-section',
-    });
-  }
-
-  private getSections(): IAboutSection[] {
+  private static getSections(): IAboutSection[] {
     return ABOUT_SECTIONS.map(({ title, text, icon }) => ({
       titleI18nKey: `about.${title}`,
       textI18nKey: `about.${text}`,

@@ -8,7 +8,6 @@
 		</div>
 		<p class="text-[0.95rem] leading-[1.6] text-text" id="${_card.folder}-tagline">${_card.project.tagline}</p>
 	</div>
-	${_card.project.imageSrc
-		? html`<div class="project-card__thumb aspect-video rounded-large overflow-hidden max-medium:-order-1 [&_picture]:block [&_picture]:w-full [&_picture]:h-full" data-component="project-card-picture"></div>`
-		: html`<div class="aspect-video rounded-large overflow-hidden bg-[color-mix(in_srgb,var(--text),transparent_90%)] max-medium:hidden" aria-hidden="true"></div>`}
+	${nutinIf(Boolean(_card.project.imageSrc), () => html`<div class="project-card__thumb aspect-video rounded-large overflow-hidden max-medium:-order-1 [&_picture]:block [&_picture]:w-full [&_picture]:h-full" data-component="project-card-picture"></div>`)
+		.nutinElse(html`<div class="aspect-video rounded-large overflow-hidden bg-[color-mix(in_srgb,var(--text),transparent_90%)] max-medium:hidden" aria-hidden="true"></div>`)}
 </div>

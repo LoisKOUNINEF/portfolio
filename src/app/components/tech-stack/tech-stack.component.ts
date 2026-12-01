@@ -1,4 +1,4 @@
-import { Component, html, raw } from '../../../core/index.js';
+import { Component, html, nutinFor, raw } from '../../../core/index.js';
 import { TechBadgeComponent } from '../common/tech/tech-badge/tech-badge.component.js';
 
 interface ITechGroup {

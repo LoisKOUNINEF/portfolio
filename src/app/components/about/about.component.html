@@ -2,5 +2,13 @@
 	<div class="section-header">
 		<h2 data-i18n="about.title" class="pb-[.5rem]"></h2>
 	</div>
-	<div class="card-grid text-left" data-catalog="about-sections"></div>
+	<div class="card-grid text-left">
+		${nutinFor(_config.sections, (section) => html`<section class="card card-nobg">
+			<div class="card-header">
+				<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true">${raw(section.icon)}</svg>
+				<h3 class="card-title" data-i18n="${section.titleI18nKey}"></h3>
+			</div>
+			<p class="text-[0.95rem] leading-[1.6] text-text" data-i18n="${section.textI18nKey}"></p>
+		</section>`)}
+	</div>
 </div>

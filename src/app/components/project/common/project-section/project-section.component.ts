@@ -1,10 +1,15 @@
-import { Component, html, I18nService, raw } from '../../../../../core/index.js';
+import { Component, html, I18nService, nutinFor, nutinIf, raw } from '../../../../../core/index.js';
 import { PictureComponent } from '../../../common/picture/picture.component.js';
 import { projectSectionIcons } from './project-section-icons.js';
-import { IProjectKeyPoint, ProjectKeyPointComponent } from '../project-key-point/project-key-point.component.js';
 
 export type ProjectSectionItem = IProjectSection & { key: ProjectSectionKey };
 type ProjectSectionConfig = Nutin.CatalogItemConfig<ProjectSectionItem>;
+
+// Each key point object may hold several { label: text } pairs: one line each
+const keyPoints = (section: ProjectSectionConfig): { label: string; text: string }[] =>
+  (section.sectionKeyPoints ?? []).flatMap((keyPoint) =>
+    Object.entries(keyPoint).map(([label, text]) => ({ label, text }))
+  );
 
 // imagePosition only matters when there is an image to place; small screens stack it anyway.
 // Without one, sections alternate: even index → image right, odd → image left
@@ -25,22 +30,7 @@ export class ProjectSectionComponent extends Component {
   }
 
   public override registerChildren(): Nutin.ComponentConfig[] {
-    const configs = this.getKeyPoints();
-    if (this._section.sectionImageSrc) configs.push(this.getPictureConfig(this._section.sectionImageSrc));
-    return configs;
-  }
-
-  private getKeyPoints(): Nutin.ComponentConfig[] {
-    if (!this._section.sectionKeyPoints) return [];
-    const items: IProjectKeyPoint[] = this._section.sectionKeyPoints.flatMap((keyPoint) =>
-      Object.entries(keyPoint).map(([label, text]) => ({ label, text }))
-    );
-    return this.createCatalogComponents({
-      items,
-      selector: `project-section-key-points`,
-      component: ProjectKeyPointComponent,
-      elementName: `project-section-key-point`
-    })
+    return this._section.sectionImageSrc ? [this.getPictureConfig(this._section.sectionImageSrc)] : [];
   }
 
   private getPictureConfig(imageSrc: string): Nutin.ComponentConfig {

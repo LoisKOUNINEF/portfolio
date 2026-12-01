@@ -1,15 +1,19 @@
 <div class="min-w-[40%] leading-8 text-left w-auto flex flex-col p-large max-medium:pl-0">
 	<div class="pt-largest w-full flex justify-between items-center border-b-3 border-border border-b-primary max-medium:flex-wrap">
 		<h2 class="w-full font-secondary font-bold text-primary text-large text-wrap">${_config.name}</h2>
-		<div data-optional class="flex self-end pl-medium pb-smallest gap-small max-medium:pl-0" data-catalog="project-header-tags"></div>
-	</div>
-	<p data-component="project-header-tech-string"></p>
-	<div class="${_config.displayTechIcons ? 'flex justify-between max-medium:justify-center max-medium:items-center max-medium:flex-col max-medium:pb-medium' : 'hidden'}">
-		<div class="screen-mock w-[24rem] my-largest max-medium:w-full ${_config.displayTechIcons && _config.imageSrc ? '' : 'hidden'}">
-			<div data-component="project-header-picture"></div>
-			<div class="screen-mock-stand"></div>
+		<div data-optional class="flex self-end pl-medium pb-smallest gap-small max-medium:pl-0">
+			${nutinFor(_config.tags, (tag) => html`<div class="leading-none py-[2px] px-small flex items-center ${tagColor(tag.color)}">
+				<span class="text-smallest font-medium text-inherit" data-i18n="project-tag.${tag.i18nKey}"></span>
+			</div>`)}
 		</div>
-		<p class="svgs__container flex-wrap pl-large max-medium:pl-0 max-medium:[&_.svg-tech-label]:tracking-[0]" data-catalog="project-header-technos"></p>
 	</div>
+	${nutinIf(!_config.displayTechIcons, () => html`<p data-component="project-header-tech-string"></p>`)
+		.nutinElse(() => html`<div class="flex justify-between max-medium:justify-center max-medium:items-center max-medium:flex-col max-medium:pb-medium">
+			${nutinIf(Boolean(_config.imageSrc), () => html`<div class="screen-mock w-[24rem] my-largest max-medium:w-full">
+				<div data-component="project-header-picture"></div>
+				<div class="screen-mock-stand"></div>
+			</div>`)}
+			<p class="svgs__container flex-wrap pl-large max-medium:pl-0 max-medium:[&_.svg-tech-label]:tracking-[0]" data-catalog="project-header-technos"></p>
+		</div>`)}
 	<p class="max-w-[50ch] font-secondary pt-medium text-[1.1rem] max-medium:pl-0">${_config.tagline}</p>
 </div>
