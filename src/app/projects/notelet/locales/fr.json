@@ -69,6 +69,12 @@
 	"links": {
 		"github": {
 			"url": "github.com/LoisKOUNINEF/Ticknote"
-		}
+		},
+		"other": [
+			{
+				"url": "chromewebstore.google.com/detail/notelet/kdolklcpcladdpbioknlajmgaahahndo",
+				"label": "Voir la page du Chrome web store"
+			}
+		]
 	}
 }
