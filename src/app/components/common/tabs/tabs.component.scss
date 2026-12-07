@@ -35,14 +35,13 @@ $tabs-config: (
 	gap: map.get($tabs-config, 'list-gap');
 }
 
+// Hover underline only where hovering exists: on touch screens, :hover sticks to the tapped
+// tab, and resetting its border there also removed the selected tab's indicator until the
+// next tap elsewhere
 .tabs__tab {
-	&:hover {
-		border-bottom: 1px solid var(--text);
-	}
-
-	@media (hover: none) {
+	@media (hover: hover) {
 		&:hover {
-			border-bottom: none;
+			border-bottom: 1px solid var(--text);
 		}
 	}
 }
