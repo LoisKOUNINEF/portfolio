@@ -74,6 +74,10 @@
 			{
 				"url": "chromewebstore.google.com/detail/notelet/kdolklcpcladdpbioknlajmgaahahndo",
 				"label": "Voir la page du Chrome web store"
+			},
+			{
+				"url": "addons.mozilla.org/en-US/firefox/addon/notelet/",
+				"label": "Voir la page des add-ons Firefox"
 			}
 		]
 	}
