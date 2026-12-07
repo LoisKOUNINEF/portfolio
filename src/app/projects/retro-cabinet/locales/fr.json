@@ -13,7 +13,7 @@
 		}
 	],
 	"popTagline": "Une salle d'arcade de clones de jeux classiques, dans le navigateur.",
-	"popOverview": "Initialement développé avec Angular, Retro Cabinet a été reconstruit avec Nutin pour explorer des systèmes de gameplay réutilisables et l'architecture de jeu. Et accessoirement, une excuse parfaitement légitime pour jouer pendant les heures de travail.",
+	"popOverview": "Une collection revue et unifiée de jeux initiallement déeveloppés avec JS Vanilla. Et accessoirement, une excuse parfaitement légitime pour jouer pendant les heures de travail.",
 	"sections": {
 		"features": {
 			"sectionKeyPoints": [

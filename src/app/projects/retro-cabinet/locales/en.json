@@ -13,7 +13,7 @@
 		}
 	],
 	"popTagline": "A browser arcade of classic game clones.",
-	"popOverview": "Originally built with Angular, it was rebuilt with Nutin to explore reusable gameplay systems and game architecture. Also, a perfectly legitimate excuse to play games during work hours.",
+	"popOverview": "A revised, unified collection of games I originally built in Vanilla JS. Also, a perfectly legitimate excuse to play games during work hours.",
 	"sections": {
 		"features": {
 			"sectionKeyPoints": [
