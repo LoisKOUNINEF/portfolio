@@ -6,7 +6,7 @@ export default {
   trustedTypes: false,     // Parse HTML through a Trusted Types policy named "nutin", for a CSP with `require-trusted-types-for 'script'`
 
   // Nutin features
-  dockerPorts: [9069],     // Ports the Docker container exposes/listens on — edit as needed
+  dockerPorts: [9069],
 
   // Build pipeline
   builder: {

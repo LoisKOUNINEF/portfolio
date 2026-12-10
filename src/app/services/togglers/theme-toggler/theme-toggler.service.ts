@@ -1,5 +1,6 @@
 import { Service } from '../../../../core/index.js';
 
+// public/theme.js applies the same choice before the first paint: keep the key and classes in sync.
 export class ThemeTogglerService extends Service<ThemeTogglerService> {
   private _isLightTheme: boolean;
   private readonly _lightTheme = 'light';
