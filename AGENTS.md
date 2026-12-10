@@ -1,6 +1,6 @@
 # Working on this project
 
-This project was generated with Nutin 3.2.0.
+This project was generated with Nutin 3.2.1.
 
 ## Architecture
 
