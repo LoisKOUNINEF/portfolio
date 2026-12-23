@@ -1,11 +1,13 @@
 {
-  "version": "3.3.0",
+  "version": "3.4.0",
   "packageManager": "npm",
   "lang": "ts",
   "features": {
     "docker": true,
     "markdown": false
   },
-  "unmergedFiles": [],
+  "unmergedFiles": [
+    "tools/builder/core/prod-bundle/bundle-options.test.js"
+  ],
   "type": "webapp"
 }
